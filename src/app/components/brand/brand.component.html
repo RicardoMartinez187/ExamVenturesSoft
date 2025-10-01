@@ -1,0 +1,132 @@
+<div class="brand-container">
+  <div class="brand-header">
+    <div class="brand-title-section">
+      <h1 class="brand-title">
+        <span appTranslate="brand.featuredCoupons"></span> ({{ brandItems.length }})
+      </h1>
+    </div>
+    
+    <div class="brand-controls">
+      <div class="view-toggle">
+        <mat-button-toggle-group 
+          [value]="currentView" 
+          (change)="onViewToggle($event.value)"
+          [attr.aria-label]="'brand.viewToggle.label' | translate">
+          <mat-button-toggle [value]="ViewMode.MOSAIC">
+            <mat-icon>grid_view</mat-icon>
+          </mat-button-toggle>
+          <mat-button-toggle [value]="ViewMode.GALLERY">
+            <mat-icon>view_list</mat-icon>
+          </mat-button-toggle>
+        </mat-button-toggle-group>
+      </div>
+      
+      <div class="sort-controls">
+        <mat-form-field appearance="outline" class="sort-select">
+          <mat-label appTranslate="brand.sortBy.label"></mat-label>
+          <mat-select 
+            [value]="currentSortBy" 
+            (selectionChange)="onSortByChange($event.value)"
+            panelClass="brand-sort-panel">
+            @for (option of sortByOptions; track $index) {
+              <mat-option [value]="option.value">
+                {{ option.label | translate }}
+              </mat-option>
+            }
+          </mat-select>
+        </mat-form-field>
+        
+        <button 
+          mat-icon-button 
+          class="sort-order-btn"
+          (click)="onSortOrderToggle()"
+          [attr.aria-label]="(currentSortOrder === SortOrder.ASC ? 'brand.sortOrder.asc' : 'brand.sortOrder.desc') | translate">
+          <mat-icon>{{ currentSortOrder === SortOrder.ASC ? 'arrow_upward' : 'arrow_downward' }}</mat-icon>
+        </button>
+      </div>
+    </div>
+  </div>
+
+@defer (when hasError && !(isLoading$ | async)) {
+  <div class="error-container">
+    <mat-icon class="error-icon">error</mat-icon>
+    <p appTranslate="brand.error"></p>
+    <button mat-raised-button color="primary" (click)="retryLoadBrandItems()">
+      <span appTranslate="brand.retry"></span>
+    </button>
+  </div>
+}
+
+@defer (when !(isLoading$ | async) && !hasError && displayedBrandItems.length > 0) {
+  <div 
+    class="categories-container"
+    [class.mosaic-view]="currentView === ViewMode.MOSAIC"
+    [class.gallery-view]="currentView === ViewMode.GALLERY">
+    
+    @for (brandItem of displayedBrandItems; track $index) {
+    <div
+      class="category-card"
+      [class.featured]="isFeaturedBrand(brandItem)"
+      role="button"
+      tabindex="0"
+      [attr.aria-label]="getBrandAriaLabel(brandItem)">
+      
+      <div class="instant-coupon-badge">
+        <span appTranslate="brand.instantCoupon.badge"></span>
+      </div>
+      
+      <div class="category-image-container">
+        @defer (when shouldRenderBrandImage(brandItem);)
+        {
+          <img 
+            [src]="getBrandImageUrl(brandItem)" 
+            [alt]="getBrandName(brandItem)"
+            class="category-image"
+            loading="lazy"
+            (error)="handleImageError($event, brandItem)"
+            (load)="handleImageLoad(brandItem)">
+        }
+        @defer (when !shouldRenderBrandImage(brandItem)) {
+          <div 
+            class="image-fallback">
+            <mat-icon aria-hidden="true">image_not_supported</mat-icon>
+            <span appTranslate="brand.imageUnavailable"></span>
+          </div>
+        }
+      </div>
+      
+      <div class="category-content">
+        <p class="category-brand">{{ getBrandName(brandItem) }}</p>
+        <p class="category-promo">{{ getBrandDescription(brandItem) }}</p>
+        
+        <button class="get-coupon-btn" type="button">
+          <span appTranslate="brand.getCoupon"></span>
+          <span class="arrow-icon" (click)="onGetCoupon(brandItem)">→</span>
+        </button>
+      </div>
+    </div>
+    }
+  </div>
+}
+
+@placeholder {
+  <div class="loading-container">
+    <mat-spinner diameter="40"></mat-spinner>
+    <p appTranslate="brand.loading"></p>
+  </div>
+}
+
+@defer (when !(isLoading$ | async) && !hasError && shouldShowMoreButton()) {
+  <div  
+    class="show-more-container">
+    <button 
+      mat-raised-button 
+      color="primary" 
+      class="show-more-btn"
+      (click)="onShowMore()">
+      <span [appTranslate]="getShowMoreTranslationKey()"></span>
+      <mat-icon>{{ showingAll ? 'expand_less' : 'expand_more' }}</mat-icon>
+    </button>
+  </div>
+}
+</div>

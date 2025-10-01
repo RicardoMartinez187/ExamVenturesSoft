@@ -1,0 +1,126 @@
+<div class="comparison-table-container">
+  <div class="hero-section">
+    <h1 class="main-title">
+      <span class="title-start" appTranslate="table.hero.start"></span>
+      <span class="title-highlight" appTranslate="table.hero.highlight"></span>
+      <span class="title-end" appTranslate="table.hero.end"></span>
+    </h1>
+  </div>
+
+  <mat-card class="comparison-card">
+    <mat-card-content>
+      <div class="comparison-table">
+        <div class="table-header">
+          <div class="header-cell benefit-header">
+          </div>
+          <div class="header-cell feature-header no-card-header">
+            <span appTranslate="table.column.noCard"></span>
+          </div>
+          <div class="header-cell feature-header with-card-header">
+            <span appTranslate="table.column.withCard"></span>
+          </div>
+        </div>
+
+        <div class="table-row">
+          <div class="cell benefit-cell">
+            <span class="benefit-text" appTranslate="table.benefit.instantCoupons"></span>
+          </div>
+          <div class="cell feature-cell no-card-cell">
+            <span 
+              [class]="getCheckmarkClass(true)"
+              [attr.aria-label]="'table.status.available' | translate">
+              {{ getCheckmarkIcon(false) }}
+            </span>
+          </div>
+          <div class="cell feature-cell with-card-cell">
+            <span 
+              [class]="getCheckmarkClass(true)"
+              [attr.aria-label]="'table.status.available' | translate">
+              {{ getCheckmarkIcon(true) }}
+            </span>
+          </div>
+        </div>
+
+        <div class="table-row">
+          <div class="cell benefit-cell">
+            <span class="benefit-text" appTranslate="table.benefit.visaSavingsEdge"></span>
+          </div>
+          <div class="cell feature-cell no-card-cell">
+            <span 
+              [class]="getCheckmarkClass(false)"
+              [attr.aria-label]="'table.status.notAvailable' | translate">
+              {{ getCheckmarkIcon(false) }}
+            </span>
+          </div>
+          <div class="cell feature-cell with-card-cell">
+            <span 
+              [class]="getCheckmarkClass(true)"
+              [attr.aria-label]="'table.status.available' | translate">
+              {{ getCheckmarkIcon(true) }}
+            </span>
+          </div>
+        </div>
+
+        <div class="table-row">
+          <div class="cell benefit-cell">
+            <span class="benefit-text" appTranslate="table.benefit.cashBackTracking"></span>
+          </div>
+          <div class="cell feature-cell no-card-cell">
+            <span 
+              [class]="getCheckmarkClass(false)"
+              [attr.aria-label]="'table.status.available' | translate">
+              {{ getCheckmarkIcon(false) }}
+            </span>
+          </div>
+          <div class="cell feature-cell with-card-cell">
+            <span 
+              [class]="getCheckmarkClass(true)"
+              [attr.aria-label]="'table.status.available' | translate">
+              {{ getCheckmarkIcon(true) }}
+            </span>
+          </div>
+        </div>
+
+        <div class="table-row">
+          <div class="cell benefit-cell">
+            <span class="benefit-text" appTranslate="table.benefit.merchantLocation"></span>
+          </div>
+          <div class="cell feature-cell no-card-cell">
+            <span 
+              [class]="getCheckmarkClass(false)"
+              [attr.aria-label]="'table.status.available' | translate">
+              {{ getCheckmarkIcon(false) }}
+            </span>
+          </div>
+          <div class="cell feature-cell with-card-cell">
+            <span 
+              [class]="getCheckmarkClass(true)"
+              [attr.aria-label]="'table.status.available' | translate">
+              {{ getCheckmarkIcon(true) }}
+            </span>
+          </div>
+        </div>
+
+        <div class="table-row">
+          <div class="cell benefit-cell">
+            <span class="benefit-text" appTranslate="table.benefit.cashbackOffers"></span>
+          </div>
+          <div class="cell feature-cell no-card-cell">
+            <span 
+              [class]="getCheckmarkClass(false)"
+              [attr.aria-label]="'table.status.notAvailable' | translate">
+              {{ getCheckmarkIcon(true) }}
+            </span>
+          </div>
+          <div class="cell feature-cell with-card-cell">
+            <span 
+              [class]="getCheckmarkClass(true)"
+              [attr.aria-label]="'table.status.available' | translate">
+              {{ getCheckmarkIcon(true) }}
+            </span>
+          </div>
+        </div>
+      </div>
+    </mat-card-content>
+  </mat-card>
+</div>

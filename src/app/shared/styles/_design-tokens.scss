@@ -1,0 +1,336 @@
+// Design Tokens - Sistema de variables unificado
+// Combina Angular Material con nuestros efectos custom
+
+@use '@angular/material' as mat;
+
+$theme: mat.m2-define-light-theme((
+  color: (
+    primary: mat.m2-define-palette(mat.$m2-indigo-palette),
+    accent: mat.m2-define-palette(mat.$m2-pink-palette),
+    warn: mat.m2-define-palette(mat.$m2-red-palette),
+  ),
+  typography: mat.m2-define-typography-config(),
+  density: 0,
+));
+
+$primary-palette: mat.m2-get-color-config($theme);
+$primary-color: mat.m2-get-color-from-palette($primary-palette, primary);
+
+:root {
+  // === COLORES BASE (de Angular Material) ===
+  --primary-50: #{mat.m2-get-color-from-palette($primary-color, 50)};
+  --primary-100: #{mat.m2-get-color-from-palette($primary-color, 100)};
+  --primary-500: #{mat.m2-get-color-from-palette($primary-color, 500)};
+  --primary-600: #{mat.m2-get-color-from-palette($primary-color, 600)};
+  --primary-700: #{mat.m2-get-color-from-palette($primary-color, 700)};
+  
+  // === GLASSMORPHISM TOKENS ===
+  --glass-bg-primary: rgba(255, 255, 255, 0.95);
+  --glass-bg-secondary: rgba(248, 250, 252, 0.7);
+  --glass-bg-tertiary: rgba(247, 250, 252, 0.9);
+  --glass-border: rgba(255, 255, 255, 0.8);
+  --glass-border-subtle: rgba(255, 255, 255, 0.6);
+  
+  // === BLUR EFFECTS ===
+  --blur-sm: 5px;
+  --blur-md: 10px;
+  --blur-lg: 15px;
+  --blur-xl: 20px;
+  
+  // === SHADOWS ===
+  --shadow-glass-sm: 0 4px 12px rgba(102, 126, 234, 0.06);
+  --shadow-glass-md: 0 8px 25px rgba(102, 126, 234, 0.06);
+  --shadow-glass-lg: 0 20px 60px rgba(102, 126, 234, 0.08);
+  --shadow-glass-xl: 0 25px 80px rgba(102, 126, 234, 0.1);
+  
+  // === GRADIENTS ===
+  --gradient-glass-overlay: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.1) 0%,
+    rgba(255, 255, 255, 0.05) 50%,
+    rgba(255, 255, 255, 0.02) 100%
+  );
+  
+  --gradient-soft-bg: linear-gradient(135deg, 
+    rgba(248, 250, 252, 0.7) 0%, 
+    rgba(237, 242, 247, 0.8) 25%,
+    rgba(247, 250, 252, 0.9) 50%,
+    rgba(255, 255, 255, 0.95) 75%,
+    rgba(248, 250, 252, 0.8) 100%
+  );
+  
+  --gradient-primary: linear-gradient(135deg, 
+    var(--primary-500) 0%, 
+    #764ba2 100%
+  );
+  
+  --gradient-primary-soft: linear-gradient(135deg, 
+    rgba(102, 126, 234, 0.85) 0%, 
+    rgba(118, 75, 162, 0.90) 100%
+  );
+  
+  // === SPACING (siguiendo Material Design) ===
+  --space-xs: 0.5rem;   // 8px
+  --space-sm: 0.75rem;  // 12px
+  --space-md: 1rem;     // 16px
+  --space-lg: 1.5rem;   // 24px
+  --space-xl: 2rem;     // 32px
+  --space-2xl: 3rem;    // 48px
+  --space-3xl: 4rem;    // 64px
+  
+  // === BORDER RADIUS ===
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+  --radius-2xl: 24px;
+  
+  // === TRANSITIONS ===
+  --transition-fast: 150ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-base: 250ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-smooth: 350ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-slow: 500ms cubic-bezier(0.4, 0, 0.2, 1);
+  
+  // === TYPOGRAPHY (Material Design scale) ===
+  --font-size-xs: 0.75rem;    // 12px
+  --font-size-sm: 0.875rem;   // 14px
+  --font-size-base: 1rem;     // 16px
+  --font-size-lg: 1.125rem;   // 18px
+  --font-size-xl: 1.25rem;    // 20px
+  --font-size-2xl: 1.5rem;    // 24px
+  --font-size-3xl: 1.875rem;  // 30px
+  --font-size-4xl: 2.25rem;   // 36px
+  --font-size-5xl: 3rem;      // 48px
+  
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+  
+  // === Z-INDEX SCALE ===
+  --z-dropdown: 1000;
+  --z-sticky: 1020;
+  --z-fixed: 1030;
+  --z-modal-backdrop: 1040;
+  --z-modal: 1050;
+  --z-popover: 1060;
+  --z-tooltip: 1070;
+}
+
+// === DARK THEME OVERRIDES ===
+[data-theme="dark"] {
+  --glass-bg-primary: rgba(30, 30, 30, 0.95);
+  --glass-bg-secondary: rgba(20, 20, 20, 0.8);
+  --glass-bg-tertiary: rgba(25, 25, 25, 0.9);
+  --glass-border: rgba(255, 255, 255, 0.1);
+  --glass-border-subtle: rgba(255, 255, 255, 0.05);
+  
+  --shadow-glass-sm: 0 4px 12px rgba(0, 0, 0, 0.3);
+  --shadow-glass-md: 0 8px 25px rgba(0, 0, 0, 0.4);
+  --shadow-glass-lg: 0 20px 60px rgba(0, 0, 0, 0.5);
+}
+
+// === MIXINS PARA EFECTOS COMUNES ===
+@mixin glass-effect($bg: var(--glass-bg-primary), $blur: var(--blur-md)) {
+  background: $bg;
+  backdrop-filter: blur($blur);
+  border: 1px solid var(--glass-border);
+}
+
+@mixin glass-card($radius: var(--radius-xl)) {
+  @include glass-effect();
+  border-radius: $radius;
+  box-shadow: var(--shadow-glass-lg);
+  position: relative;
+  
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: var(--gradient-glass-overlay);
+    border-radius: $radius;
+    pointer-events: none;
+    z-index: 1;
+  }
+  
+  > * {
+    position: relative;
+    z-index: 2;
+  }
+}
+
+@mixin hover-lift() {
+  transition: var(--transition-smooth);
+  
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-glass-xl);
+  }
+}
+
+// === RESPONSIVE BREAKPOINTS (Material Design) ===
+$breakpoints: (
+  xs: 0,
+  sm: 600px,
+  md: 960px,
+  lg: 1280px,
+  xl: 1920px
+);
+
+@mixin respond-to($breakpoint) {
+  @if map-has-key($breakpoints, $breakpoint) {
+    @media (min-width: map-get($breakpoints, $breakpoint)) {
+      @content;
+    }
+  }
+}
+
+// Button Mixins
+@mixin button-base {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-xs);
+  padding: var(--space-sm) var(--space-lg);
+  border-radius: var(--radius-lg);
+  font-weight: var(--font-weight-semibold);
+  font-size: var(--font-size-base);
+  line-height: 1.5;
+  text-decoration: none;
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  min-height: 40px;
+  
+  &:focus {
+    outline: 2px solid var(--primary-500);
+    outline-offset: 2px;
+  }
+  
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    pointer-events: none;
+  }
+}
+
+@mixin button-primary {
+  @include button-base;
+  background: linear-gradient(135deg, var(--primary-500) 0%, var(--primary-600) 100%);
+  color: white;
+  box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+  
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+    background: linear-gradient(135deg, var(--primary-600) 0%, var(--primary-700) 100%);
+  }
+  
+  &:active {
+    transform: translateY(0);
+  }
+}
+
+@mixin button-secondary {
+  @include button-base;
+  background: white;
+  color: var(--primary-600);
+  border: 2px solid var(--primary-200);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  
+  &:hover {
+    background: var(--primary-50);
+    border-color: var(--primary-300);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  }
+}
+
+@mixin button-outline {
+  @include button-base;
+  background: transparent;
+  color: var(--primary-600);
+  border: 1px solid var(--primary-300);
+  
+  &:hover {
+    background: var(--primary-600);
+    color: white;
+    border-color: var(--primary-600);
+  }
+}
+
+@mixin button-ghost {
+  @include button-base;
+  background: transparent;
+  color: var(--gray-600);
+  border: 1px solid transparent;
+  
+  &:hover {
+    background: var(--gray-100);
+    color: var(--gray-700);
+  }
+}
+
+@mixin button-large {
+  padding: var(--space-md) var(--space-2xl);
+  font-size: var(--font-size-lg);
+  min-height: 48px;
+}
+
+@mixin button-medium {
+  padding: var(--space-sm) var(--space-xl);
+  font-size: var(--font-size-base);
+  min-height: 44px;
+}
+
+@mixin button-small {
+  padding: var(--space-xs) var(--space-md);
+  font-size: var(--font-size-sm);
+  min-height: 32px;
+}
+
+// Title Mixins
+@mixin title-hero {
+  font-size: var(--font-size-5xl);
+  font-weight: var(--font-weight-bold);
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+  
+  @media (max-width: 768px) {
+    font-size: var(--font-size-3xl);
+  }
+}
+
+@mixin title-section {
+  font-size: var(--font-size-4xl);
+  font-weight: var(--font-weight-bold);
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+  
+  @media (max-width: 768px) {
+    font-size: var(--font-size-2xl);
+  }
+}
+
+@mixin title-component {
+  font-size: var(--font-size-3xl);
+  font-weight: var(--font-weight-semibold);
+  line-height: 1.3;
+  
+  @media (max-width: 768px) {
+    font-size: var(--font-size-xl);
+  }
+}
+
+@mixin title-card {
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-semibold);
+  line-height: 1.4;
+  
+  @media (max-width: 768px) {
+    font-size: var(--font-size-lg);
+  }
+}

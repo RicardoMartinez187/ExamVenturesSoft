@@ -1,0 +1,78 @@
+<div class="detail-container">
+  <div class="detail-content">
+    <h1 class="detail-title" appTranslate="detail.title"></h1>
+    <p class="detail-subtitle"></p>
+    
+    @defer (on viewport; prefetch on idle) {
+      <div class="cards-container">
+          @for (brandItem of featuredBrands; track $index) {
+          <div 
+            class="brand-card"
+            [class.blurred]="true">
+            
+            <div class="brand-image-container">
+              @defer (on viewport)
+              {
+                <img 
+                  [src]="getBrandImageUrl(brandItem)" 
+                  [alt]="getBrandName(brandItem)"
+                  class="brand-image"
+                  loading="lazy">
+              }
+              @placeholder {
+                <div class="image-placeholder" aria-busy="true"></div>
+              }
+              @loading {
+                <div class="image-placeholder" aria-live="polite"></div>
+              }
+              <div class="cashback-badge">
+                <span class="cashback-percentage">2%</span>
+                <span class="cashback-text">cashback</span>
+              </div>
+            </div>
+            
+            <div class="brand-card-content">
+              <p class="brand-name">{{ getBrandName(brandItem) }}</p>
+              <h3 class="brand-description">{{ getBrandDescription(brandItem) }}</h3>
+            </div>
+          </div>
+        }
+      </div>
+      
+      <div class="action-container">
+        <button 
+          mat-raised-button 
+          color="primary" 
+          class="link-card-btn"
+          (click)="onLinkCardClick()">
+          <span appTranslate="detail.linkYourCard"></span>
+        </button>
+      </div>
+    }
+    @placeholder {
+      <div class="cards-placeholder" aria-busy="true">
+      </div>
+    }
+  
+  @if (isLoading$ | async) {
+    <div class="loading-overlay">
+      <mat-spinner diameter="40"></mat-spinner>
+    </div>
+  }
+  
+  @if (hasError && !(isLoading$ | async)) {
+    <div class="error-overlay">
+      <mat-icon class="error-icon">error</mat-icon>
+      <p appTranslate="detail.errorLoadingBrands"></p>
+      <button mat-raised-button color="primary" (click)="retryLoadFeaturedBrands()">
+        <span appTranslate="detail.retry"></span>
+      </button>
+    </div>
+  }
+</div>
+
+<app-card-modal 
+  [(show)]="showCardModal"
+  (cardSubmit)="onCardSubmit($event)"
+  (modalClose)="closeCardModal()">
+</app-card-modal>

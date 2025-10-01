@@ -1,0 +1,114 @@
+@if (show) {
+<div 
+  class="modal-overlay"
+  (click)="onOverlayClick()"
+  aria-modal="true"
+  aria-labelledby="card-modal-title">
+  <div class="modal-content" (click)="onModalContentClick($event)">
+    <div class="modal-header">
+      <h2 id="card-modal-title" appTranslate="modal.card.title"></h2>
+      <button 
+        class="modal-close btn-close"
+        (click)="closeModal()"
+        [attr.aria-label]="'common.close' | translate">
+        ×
+      </button>
+    </div>
+    <div class="modal-body">
+      <form [formGroup]="cardForm" (ngSubmit)="handleSubmit()" class="card-form">
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label appTranslate="modal.card.cardNumber"></mat-label>
+          <input 
+            matInput 
+            formControlName="cardNumber"
+            placeholder="1234 5678 9012 3456"
+            maxlength="19">
+          @if (cardForm.get('cardNumber')?.hasError('required')) {
+            <mat-error>
+              {{ 'modal.card.errors.cardNumberRequired' | translate }}
+            </mat-error>
+          } @else{
+            <mat-error>
+              {{ 'modal.card.errors.cardNumberInvalid' | translate }}
+            </mat-error>
+          }
+        </mat-form-field>
+
+        <div class="form-row">
+          <mat-form-field appearance="outline" class="half-width">
+            <mat-label appTranslate="modal.card.expiryDate"></mat-label>
+            <input 
+              matInput 
+              formControlName="expiryDate"
+              placeholder="MM/YY"
+              maxlength="5">
+            @if (cardForm.get('expiryDate')?.hasError('required')) {
+              <mat-error>
+                {{ 'modal.card.errors.expiryRequired' | translate }}
+              </mat-error>
+            } @else{
+            <mat-error>
+              {{ 'modal.card.errors.expiryInvalid' | translate }}
+            </mat-error>
+            }
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" class="half-width">
+            <mat-label appTranslate="modal.card.cvv"></mat-label>
+            <input 
+              matInput 
+              formControlName="cvv"
+              placeholder="123"
+              maxlength="4"
+              [type]="hidePassword ? 'password' : 'text'">
+            <button 
+              mat-icon-button 
+              matSuffix 
+              type="button"
+              (click)="hidePassword = !hidePassword"
+              [attr.aria-label]="'modal.card.toggleCvv' | translate">
+              <mat-icon>{{ hidePassword ? 'visibility' : 'visibility_off' }}</mat-icon>
+            </button>
+            @if (cardForm.get('cvv')?.hasError('required')) {
+            <mat-error>
+              {{ 'modal.card.errors.cvvRequired' | translate }}
+            </mat-error>
+            } @else{
+            <mat-error>
+              {{ 'modal.card.errors.cvvInvalid' | translate }}
+            </mat-error>
+            }
+          </mat-form-field>
+        </div>
+
+        <div class="form-actions">
+          <button 
+            type="button"
+            mat-stroked-button 
+            (click)="closeModal()"
+            class="modal-secondary-btn"
+            [disabled]="isLoading">
+            <span appTranslate="modal.card.cancel"></span>
+          </button>
+          <button 
+            type="submit"
+            mat-raised-button 
+            color="primary"
+            class="modal-primary-btn"
+            [disabled]="isLoading">
+            @if (isLoading) {
+            <mat-spinner diameter="20"></mat-spinner>
+            } @else{
+            <span appTranslate="modal.card.linkCard"></span>
+            }
+            @if (isLoading) {
+            <span appTranslate="modal.card.linking"></span>
+            }
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+}

@@ -1,0 +1,133 @@
+<header class="header">
+  <div class="header-container">
+    <div class="header-right">
+      <button 
+        mat-stroked-button
+        color="primary"
+        class="login-btn"
+        (click)="openLoginModal()"
+        [attr.aria-label]="'header.login' | translate">
+        <span appTranslate="header.login"></span>
+      </button>
+      
+      <button 
+        mat-raised-button 
+        color="primary" 
+        class="card-btn"
+        (click)="openCardModal()"
+        [attr.aria-label]="'header.linkCard' | translate">
+        <span appTranslate="header.linkCard"></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+@defer (when showLoginModal; prefetch on idle) {
+  @if (showLoginModal) {
+    <div 
+      class="modal-overlay"
+      (click)="closeLoginModal()"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="login-modal-title">
+      <div class="modal-content" (click)="$event.stopPropagation()">
+        <div class="modal-header">
+          <h2 id="login-modal-title" appTranslate="modal.login.title"></h2>
+          <button 
+            class="modal-close btn-close"
+            (click)="closeLoginModal()"
+            [attr.aria-label]="'common.close' | translate">
+            ×
+          </button>
+        </div>
+        <div class="modal-body">
+          <form [formGroup]="loginForm" (ngSubmit)="handleLogin()" class="login-form">
+            <mat-form-field appearance="outline" class="full-width">
+              <mat-label appTranslate="form.email.label"></mat-label>
+              <input 
+                matInput 
+                type="email" 
+                formControlName="email"
+                placeholder="usuario@ejemplo.com"
+                required>
+
+              @if (loginForm.get('email')?.invalid && loginForm.get('email')?.touched) {
+                <mat-error>
+                  @if (loginForm.get('email')?.errors?.['required']) {
+                    <span i18n="@@validation.email.required">
+                      Email es requerido
+                    </span>
+                  } @else{
+                    <span i18n="@@validation.email.invalid">
+                      Email inválido
+                    </span>
+                  }
+                </mat-error>
+              }
+            </mat-form-field>
+
+            <mat-form-field appearance="outline" class="full-width">
+              <mat-label appTranslate="form.password.label"></mat-label>
+              <input 
+                matInput 
+                [type]="hidePassword ? 'password' : 'text'"
+                formControlName="password"
+                required>
+              <button 
+                class="password-toggle" 
+                matSuffix 
+                type="button"
+                (click)="hidePassword = !hidePassword"
+                i18n-aria-label="@@password.toggle.aria"
+                [attr.aria-label]="hidePassword ? 'Mostrar contraseña' : 'Ocultar contraseña'">
+                @if (hidePassword) {
+                  <span i18n="@@password.show">●●●</span>
+                } @else{
+                  <span i18n="@@password.hide">ABC</span>
+                }
+              </button>
+              @if (loginForm.get('password')?.invalid && loginForm.get('password')?.touched) {
+                <mat-error>
+                @if (loginForm.get('password')?.errors?.['required']) {
+                  <span i18n="@@validation.password.required">
+                    Contraseña es requerida
+                  </span>
+                } @else{
+                  <span i18n="@@validation.password.minlength">
+                    Mínimo 6 caracteres
+                  </span>
+                }
+                </mat-error>
+              }
+            </mat-form-field>
+
+            <div class="form-actions">
+              <button 
+                mat-raised-button 
+                color="primary" 
+                type="submit"
+                class="full-width modal-primary-btn"
+                [disabled]="loginForm.invalid || isLoading">
+                @if (!isLoading) {
+                  <span appTranslate="modal.login.submit"></span>
+                } @else{
+                  <span appTranslate="modal.login.loading"></span>
+                }
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  }
+}
+
+@defer (when showCardModal; prefetch on idle) {
+  <app-card-modal 
+    [(show)]="showCardModal"
+    (cardSubmit)="onCardSubmit($event)"
+    (modalClose)="closeCardModal()">
+  </app-card-modal>
+}
+
+

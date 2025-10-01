@@ -1,0 +1,43 @@
+<div class="menu-container">
+  <nav class="menu-nav">
+    <div class="menu-header text-center">
+      <h1 class="menu-title" appTranslate="brand.title"></h1>
+    </div>
+
+
+    @if (isLoading$ | async) {
+      <div class="menu-loading">
+        <mat-spinner diameter="24"></mat-spinner>
+        <span appTranslate="menu.loading"></span>
+      </div>
+    }
+    
+
+    @if (hasError && !(isLoading$ | async)) {
+      <div class="menu-error">
+        <span class="error-icon"></span>
+        <span appTranslate="menu.error"></span>
+        <button mat-button (click)="loadMenuItems()" class="retry-btn">
+          <span appTranslate="menu.retry"></span>
+        </button>
+      </div>
+    }
+    
+    @if (!(isLoading$ | async) && !hasError && menuItems.length > 0) {
+      <div 
+         class="menu-pills-container">
+      <div class="menu-pills">
+        @for (item of menuItems; track $index) {
+          <button
+            class="pill-button"
+            [class.active]="isActive(item)"
+            (click)="onMenuItemClick(item)"
+            [attr.aria-label]="getMenuItemAriaLabel(item)">
+            {{ getCategoryDescription(item) }}
+          </button>
+        }
+      </div>
+    </div>
+    }
+  </nav>
+</div>

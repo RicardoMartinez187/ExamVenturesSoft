@@ -1,0 +1,76 @@
+<footer class="footer">
+  <div class="footer-container">
+    <div class="footer-content">
+      <div class="footer-brand">
+        <div class="language-selector">
+          <mat-icon class="language-icon">language</mat-icon>
+          <mat-select 
+            [value]="currentLanguage" 
+            (selectionChange)="onLanguageChange($event.value)"
+            class="language-select">
+            <mat-select-trigger>
+              <span class="language-option">
+                <span class="flag">{{ currentLanguage === 'en' ? '🇺🇸' : '🇪🇸' }}</span>
+                <span>{{ currentLanguage === 'en' ? ('footer.english' | translate) : ('footer.spanish' | translate) }}</span>
+              </span>
+            </mat-select-trigger>
+            <mat-option value="en">
+              <span class="language-option">
+                <span class="flag">🇺🇸</span>
+                <span appTranslate="footer.english"></span>
+              </span>
+            </mat-option>
+            <mat-option value="es">
+              <span class="language-option">
+                <span class="flag">🇪🇸</span>
+                <span appTranslate="footer.spanish"></span>
+              </span>
+            </mat-option>
+          </mat-select>
+        </div>
+      </div>
+
+      <div class="footer-links">
+        <div class="link-column">
+          <h4 appTranslate="footer.company"></h4>
+        </div>
+
+        <div class="link-column">
+          <h4 appTranslate="footer.support"></h4>
+        </div>
+
+        <div class="link-column">
+          <h4 appTranslate="footer.products"></h4>
+        </div>
+
+
+        <div class="link-column">
+          <h4 appTranslate="footer.followUs"></h4>
+          <div class="social-links">
+            <a href="#" class="social-link" [attr.aria-label]="'footer.facebook' | translate">
+              <mat-icon>facebook</mat-icon>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="footer-bottom-content">
+        <p class="copyright">
+          © {{ currentYear }} 
+          <span appTranslate="footer.brandName"></span>. 
+          <span appTranslate="footer.allRightsReserved"></span>
+        </p>
+        
+        <div class="footer-meta">
+          <span class="current-language">
+            <mat-icon>language</mat-icon>
+            {{ getCurrentLanguageDisplay() }}
+          </span>
+          <span class="version" appTranslate="footer.version"></span>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>

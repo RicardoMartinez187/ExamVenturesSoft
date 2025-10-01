@@ -1,0 +1,27 @@
+@defer (when show) {
+  @if (show) {
+<div class="modal-overlay" (click)="onOverlayClick()">
+  <div class="modal-content" (click)="onModalContentClick($event)">
+    <div class="modal-header">
+      <button class="close-button" (click)="closeModal()" aria-label="Close modal">
+        <mat-icon>close</mat-icon>
+      </button>
+    </div>
+
+    <div class="modal-body">
+      <h2 class="modal-title">{{ title }}</h2>
+      <p class="modal-message">{{ message }}</p>
+    </div>
+
+    <div class="modal-footer">
+      <button 
+        mat-flat-button 
+        class="confirm-button"
+        (click)="closeModal()">
+        OK
+      </button>
+    </div>
+  </div>
+</div>
+}
+}
